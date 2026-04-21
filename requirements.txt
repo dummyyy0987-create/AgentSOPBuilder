@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-multipart
+groq
+pandas
+python-dotenv
+PyPDF2
+python-docx
+nltk
+requests
+fpdf2
+plotly
+sentence-transformers
+numpy

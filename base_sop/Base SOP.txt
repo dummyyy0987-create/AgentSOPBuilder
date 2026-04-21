@@ -1,0 +1,60 @@
+1. VPN / Network Issues (Step 1.1)
+Root Cause:
+
+User’s VPN or network connection is unstable or experiencing high latency.
+
+Resolution:
+
+Guide the user to reconnect the VPN and verify stable network connectivity.
+Perform basic VPN troubleshooting as needed.
+
+
+2. Authentication Failures (Step 1.2)
+Root Cause:
+
+User has recent failed login attempts in Azure Active Directory, indicating incorrect password or account lockout.
+
+Resolution:
+
+Assist the user with resetting their password or unlocking their account.
+
+
+3. Stuck or Disconnected AVD Session (Step 2.1)
+Root Cause:
+
+An existing AVD session is active but unresponsive.
+OR the session is disconnected and blocking new logins.
+
+Resolution:
+
+Terminate the stale or unresponsive AVD session so the user can initiate a fresh session.
+
+
+4. Overloaded AVD Host (Step 3.1)
+Root Cause:
+
+The assigned AVD host has high CPU or RAM utilization.
+
+Resolution:
+
+Escalate to the AVD engineering or admin team to investigate host performance issues.
+
+
+5. Large User Profile (Step 3.2)
+Root Cause:
+
+The user’s AVD profile contains excessive temporary or cached data exceeding recommended size.
+
+Resolution:
+
+Perform a non-destructive profile reset to clean unnecessary data and improve session performance.
+
+
+6. Unknown Issue After All Checks (Step 3.2 Escalation)
+Root Cause:
+
+All diagnostics completed and no clear cause identified.
+
+Resolution:
+
+Escalate to Tier 2 support for advanced troubleshooting and manual investigation.
