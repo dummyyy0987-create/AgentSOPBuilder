@@ -87,26 +87,43 @@ def search_folder_for_sop(folder_path: str, query: str, threshold: float = 0.3):
         if not content.strip():
             continue
 
-        score = 0
-        if query_emb is not None:
-            # Check filename as well
-            name_emb = model.encode([filename])[0]
-            # Chunk the content if it's very large, but for now take an overall embedding or the first chunks
-            content_emb = model.encode([content[:2000]])[0] 
-            
-            score_name = cosine_sim(query_emb, name_emb)
-            score_content = cosine_sim(query_emb, content_emb)
-            score = max(score_name, score_content)
-        else:
-            score = 1.0 if query.lower() in filename.lower() or query.lower() in content.lower() else 0.0
+        # Split content into chunks if it looks like a collection of SOPs
+        # Common pattern: "1. Title", "2. Title" or "---" or "SOP:"
+        chunks = []
+        if ".txt" in filename.lower() or ".md" in filename.lower():
+            # Try splitting by common section markers
+            # Pattern for "1. ", "2. " at start of line
+            section_pattern = r'\n(?=\d+\.\s+[A-Z])' 
+            parts = re.split(section_pattern, "\n" + content)
+            chunks = [p.strip() for p in parts if p.strip()]
+        
+        if not chunks:
+            chunks = [content]
 
-        if score > best_score:
-            best_score = score
-            best_match = {
-                "filename": filename,
-                "content": content,
-                "score": float(score)
-            }
+        for i, chunk in enumerate(chunks):
+            score = 0
+            if query_emb is not None:
+                # Chunk embedding
+                chunk_emb = model.encode([chunk[:2000]])[0] 
+                
+                # If it's a multi-chunk file, use the filename + chunk preview for name_emb
+                preview = chunk.split('\n')[0][:100]
+                name_emb = model.encode([f"{filename} {preview}"])[0]
+                
+                score_name = cosine_sim(query_emb, name_emb)
+                score_chunk = cosine_sim(query_emb, chunk_emb)
+                score = max(score_name, score_chunk)
+            else:
+                score = 1.0 if query.lower() in filename.lower() or query.lower() in chunk.lower() else 0.0
+
+            if score > best_score:
+                best_score = score
+                best_match = {
+                    "filename": filename,
+                    "content": chunk, # Now returning just the relevant chunk!
+                    "is_partial": len(chunks) > 1,
+                    "score": float(score)
+                }
             
     return best_match
 

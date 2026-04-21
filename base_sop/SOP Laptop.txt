@@ -1,0 +1,52 @@
+**SOP: Laptop Not Powering On**
+
+**Document ID:** SOP-IT-001
+**Category:** Hardware Issue
+**Created On:** 21-Apr-2026
+
+---
+
+### **Problem Statement**
+
+User reports that the laptop is not powering on. No lights, no fan movement, and screen remains blank after pressing the power button.
+
+---
+
+### **Possible Causes**
+
+* Battery drained completely
+* Faulty power adapter
+* Loose charging cable
+* Internal hardware issue
+
+---
+
+### **Resolution Steps**
+
+1. Check if the power adapter is properly connected to the laptop and power source.
+2. Try using a different power outlet.
+3. Verify if the charging indicator light turns on.
+4. Remove the battery (if removable), plug in charger, and try to power on.
+5. Hold the power button for 10–15 seconds to reset the system.
+6. If still not working, try a different compatible charger.
+
+---
+
+### **Escalation**
+
+If the issue persists after the above steps:
+
+* Raise a hardware support ticket
+* Assign to IT Hardware Team
+
+---
+
+### **Resolution Notes**
+
+Issue resolved after replacing faulty power adapter.
+
+---
+
+### **Keywords for Search**
+
+laptop not starting, power issue, no display, hardware issue

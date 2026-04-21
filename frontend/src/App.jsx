@@ -211,10 +211,13 @@ ${sopForm.escalation_paths || ''}
                 </div>
 
                 <div className={`status-card ${analysisResult.base_sop ? 'found' : 'not-found'}`}>
-                  <h4>Base SOP (Manual)</h4>
+                  <h4>Base Documentation</h4>
                   {analysisResult.base_sop ? (
                     <>
-                      <p className="success-text" title="Found manual documentation. We'll use this as the foundation."><Check size={14}/> {analysisResult.base_sop.filename}</p>
+                      <p className="success-text" title="Found manual documentation. We'll use this as the foundation.">
+                        <Check size={14}/> Relevant document found: {analysisResult.base_sop.filename}
+                      </p>
+                      
                       <div className="upload-btn-wrapper">
                         <button className="btn-upload"><Upload size={12}/> Override</button>
                         <input type="file" onChange={(e) => handleFileUpload(e, 'base')} accept=".md,.txt,.pdf,.docx" />
